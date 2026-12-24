@@ -41,9 +41,9 @@ export default function HeroSection() {
         aria-hidden="true"
       />
 
-      <div className="relative grid lg:grid-cols-12 gap-8 items-center">
+      <div className="relative grid lg:grid-cols-12 gap-6 items-center">
         {/* Left Column: Copy + Search */}
-        <div className="lg:col-span-7 space-y-5">
+        <div className="lg:col-span-6 space-y-5">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#eaf2ff] border border-blue-200/70 text-xs sm:text-sm font-semibold text-slate-700">
             <span aria-hidden="true" className="text-amber-500">⚡</span>
             <span>100% Free &amp; Private Browser Tools</span>
@@ -189,7 +189,7 @@ export default function HeroSection() {
         </div>
 
         {/* Right Column: Laptop Illustration + Callout */}
-        <div className="lg:col-span-5 relative flex items-center justify-center pt-4 lg:pt-0">
+        <div className="lg:col-span-6 relative flex items-center justify-center pt-4 lg:pt-0">
           {/* Playful Callout */}
           <div className="hidden sm:flex flex-col items-end absolute -top-2 right-0 z-10 select-none">
             <span className="text-sm font-bold italic text-slate-700 leading-tight text-right rotate-[-4deg]">
@@ -220,11 +220,11 @@ export default function HeroSection() {
           </div>
 
           {/* Laptop Illustration */}
-          <div className="relative w-full max-w-[460px]">
+          <div className="relative w-full max-w-[640px]">
             <img
               src="/images/hero-laptop.jpg"
               alt="ToolsHub online tools platform preview"
-              className="w-full h-auto object-contain mix-blend-multiply select-none"
+              className="w-full h-auto object-contain lg:scale-115 mix-blend-multiply select-none"
             />
           </div>
         </div>
