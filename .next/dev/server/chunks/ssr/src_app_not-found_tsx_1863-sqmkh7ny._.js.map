@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/anilp/OneDrive/Desktop/toolshub/src/app/not-found.tsx"],"sourcesContent":["export default function NotFound(){return<><h1>Page not found</h1><a className=\"btn\" href=\"/\">Browse all tools</a></>}\n"],"names":["NotFound","className","href"],"mappings":";;;;;;AAAe,SAASA;IAAW,qBAAM;;0BAAE,8OAAC;0BAAG;;;;;;0BAAmB,8OAAC;gBAAEC,WAAU;gBAAMC,MAAK;0BAAI;;;;;;;;;;;;AAAuB"}}]
-}
