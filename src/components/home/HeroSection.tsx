@@ -3,6 +3,13 @@
 import { useState, useMemo } from "react";
 import { tools, route } from "@/registry/tools";
 
+const POPULAR_CHIPS = [
+  { label: "Merge PDF", href: "/pdf-tools/merge-pdf" },
+  { label: "Compress Image", href: "/image-tools/image-compressor" },
+  { label: "JSON Formatter", href: "/developer-tools/json-formatter" },
+  { label: "Calculator", href: "/calculator-tools/age-calculator" },
+];
+
 export default function HeroSection() {
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
@@ -18,23 +25,28 @@ export default function HeroSection() {
   }, [query]);
 
   return (
-    <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#eef4ff] via-[#f4f7ff] to-[#e9f0ff] border border-blue-100/80 px-5 sm:px-10 py-8 sm:py-12 shadow-sm">
-      {/* Decorative background blobs */}
+    <section className="relative px-2 sm:px-4 py-6 sm:py-10">
+      {/* Subtle grid pattern on right side */}
       <div
-        className="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full bg-blue-200/35 blur-3xl"
+        className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-3/5 opacity-[0.35] [background-image:linear-gradient(to_right,#cbd5e1_1px,transparent_1px),linear-gradient(to_bottom,#cbd5e1_1px,transparent_1px)] [background-size:36px_36px] [mask-image:radial-gradient(ellipse_at_55%_50%,black_15%,transparent_68%)]"
+        aria-hidden="true"
+      />
+      {/* Decorative soft background blobs */}
+      <div
+        className="pointer-events-none absolute -top-20 -right-16 w-80 h-80 rounded-full bg-purple-200/30 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-24 left-1/3 w-72 h-72 rounded-full bg-emerald-200/25 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 right-1/4 w-72 h-72 rounded-full bg-blue-200/30 blur-3xl"
         aria-hidden="true"
       />
 
       <div className="relative grid lg:grid-cols-12 gap-8 items-center">
         {/* Left Column: Copy + Search */}
         <div className="lg:col-span-7 space-y-5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-100 shadow-xs text-xs sm:text-sm font-semibold text-slate-700">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#eaf2ff] border border-blue-200/70 text-xs sm:text-sm font-semibold text-slate-700">
             <span aria-hidden="true" className="text-amber-500">⚡</span>
-            <span>Free &amp; Private Browser Tools</span>
+            <span>100% Free &amp; Private Browser Tools</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
@@ -42,17 +54,11 @@ export default function HeroSection() {
             <span className="text-[#1d6ef2]">Online Tools</span> Platform
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-600 max-w-xl">
-            PDF, Image, SEO, Calculator, and more &ndash; all in one place.
+          <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+            Fast, secure, and easy-to-use tools for PDF, images, SEO,
+            calculators, and developers &mdash; right in your browser with zero
+            installation.
           </p>
-
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-slate-600">
-            <span>Fast</span>
-            <span className="text-blue-400">&bull;</span>
-            <span>Secure</span>
-            <span className="text-blue-400">&bull;</span>
-            <span>Free</span>
-          </div>
 
           {/* Search Bar */}
           <div className="relative max-w-xl pt-1">
@@ -80,7 +86,7 @@ export default function HeroSection() {
               <input
                 type="search"
                 aria-label="Search for tools"
-                placeholder="Search for tools... (e.g. Merge PDF, Image resize)"
+                placeholder="Search 100+ tools... (e.g. Merge PDF, Image resize)"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onFocus={() => setFocused(true)}
@@ -89,8 +95,19 @@ export default function HeroSection() {
               />
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl bg-[#1d6ef2] hover:bg-[#1557c7] text-white text-sm font-semibold transition-colors shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#1d6ef2] hover:bg-[#1557c7] text-white text-sm font-semibold shadow-sm shadow-blue-500/20 transition-colors shrink-0 cursor-pointer"
               >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="w-4 h-4"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  aria-hidden="true"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M21 21l-4.35-4.35" strokeLinecap="round" />
+                </svg>
                 Search
               </button>
             </form>
@@ -131,6 +148,43 @@ export default function HeroSection() {
                 )}
               </div>
             )}
+          </div>
+
+          {/* Popular Chips */}
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-medium text-slate-500">Popular:</span>
+            {POPULAR_CHIPS.map((chip) => (
+              <a
+                key={chip.label}
+                href={chip.href}
+                className="px-3 py-1 rounded-full bg-white border border-slate-200/90 text-slate-700 font-medium hover:border-blue-300 hover:text-[#1d6ef2] transition-colors shadow-2xs"
+              >
+                {chip.label}
+              </a>
+            ))}
+          </div>
+
+          {/* Feature Highlights */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm font-medium text-slate-600">
+            <span className="inline-flex items-center gap-1.5">
+              <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4 text-slate-500" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" strokeLinejoin="round" />
+              </svg>
+              Instant Processing
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4 text-slate-500" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+              100% Private &amp; Secure
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4 text-slate-500" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M12 2v20M2 7h20v5H2z" />
+              </svg>
+              Completely Free
+            </span>
           </div>
         </div>
 

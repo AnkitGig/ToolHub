@@ -9,6 +9,11 @@
   --text-muted: #475569;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background: var(--surface-bg);
   color: var(--text-main);
