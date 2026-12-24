@@ -1,0 +1,1 @@
+export default { "category": "pdf-tools", "slug": "split-pdf", "name": "Split PDF", "icon": "✂️", "description": "Extract a page range from a PDF into a new file.", "status": "live" } as const;

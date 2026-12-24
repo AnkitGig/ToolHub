@@ -1,0 +1,13 @@
+import c0 from "@/tools/business-tools/gst-calculator/config";
+import c1 from "@/tools/calculator-tools/age-calculator/config";
+import c2 from "@/tools/developer-tools/json-formatter/config";
+import c3 from "@/tools/government-exam-tools/photo-resizer/config";
+import c4 from "@/tools/image-tools/image-compressor/config";
+import c5 from "@/tools/image-tools/image-resizer/config";
+import c6 from "@/tools/pdf-tools/merge-pdf/config";
+import c7 from "@/tools/pdf-tools/split-pdf/config";
+import c8 from "@/tools/seo-tools/meta-tag-generator/config";
+import c9 from "@/tools/student-tools/percentage-calculator/config";
+import type {Tool} from "@/types/tool";
+export const tools:Tool[]=[c0,c1,c2,c3,c4,c5,c6,c7,c8,c9];
+export const route=(t:Tool)=>"/"+t.category+"/"+t.slug;

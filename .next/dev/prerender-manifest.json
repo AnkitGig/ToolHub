@@ -1,0 +1,44 @@
+{
+  "version": 4,
+  "routes": {
+    "/pdf-tools": {},
+    "/image-tools": {},
+    "/government-exam-tools": {},
+    "/business-tools": {},
+    "/student-tools": {},
+    "/calculator-tools": {},
+    "/developer-tools": {},
+    "/seo-tools": {},
+    "/business-tools/gst-calculator": {},
+    "/calculator-tools/age-calculator": {},
+    "/developer-tools/json-formatter": {},
+    "/government-exam-tools/photo-resizer": {},
+    "/image-tools/image-compressor": {},
+    "/image-tools/image-resizer": {},
+    "/pdf-tools/merge-pdf": {},
+    "/pdf-tools/split-pdf": {},
+    "/seo-tools/meta-tag-generator": {},
+    "/student-tools/percentage-calculator": {}
+  },
+  "dynamicRoutes": {
+    "/[category]": {
+      "dataRoute": null,
+      "dataRouteRegex": null,
+      "fallback": false,
+      "fallbackRevalidate": false,
+      "fallbackSourceRoute": "/[category]",
+      "routeRegex": "^\\/([^/]+?)(?:\\/)?$",
+      "allowHeader": []
+    },
+    "/[category]/[tool]": {
+      "dataRoute": null,
+      "dataRouteRegex": null,
+      "fallback": false,
+      "fallbackRevalidate": false,
+      "fallbackSourceRoute": "/[category]/[tool]",
+      "routeRegex": "^\\/([^/]+?)\\/([^/]+?)(?:\\/)?$",
+      "allowHeader": []
+    }
+  },
+  "notFoundRoutes": []
+}
