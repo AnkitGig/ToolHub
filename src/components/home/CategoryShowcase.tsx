@@ -150,13 +150,13 @@ export default function CategoryShowcase() {
 
               {/* Card Body: Illustration + Tool Checklist */}
               <div className="mt-4 flex items-center gap-3">
-                <div className="shrink-0 w-28 h-28 sm:w-36 sm:h-36 flex items-center justify-center">
+                <div className="shrink-0 w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center overflow-hidden rounded-xl">
                   {theme.image ? (
                     <img
                       src={theme.image}
                       alt={title}
                       loading="lazy"
-                      className="w-full h-full object-contain mix-blend-multiply select-none"
+                      className="w-full h-full object-contain scale-125 mix-blend-multiply select-none"
                     />
                   ) : (
                     theme.illustration
