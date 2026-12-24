@@ -165,90 +165,13 @@ export default function HeroSection() {
             </svg>
           </div>
 
-          {/* Laptop Frame */}
-          <div className="relative w-full max-w-[360px]">
-            {/* Screen */}
-            <div className="rounded-t-2xl bg-slate-900 p-2.5 shadow-2xl border border-slate-700/80">
-              <div className="rounded-xl bg-gradient-to-br from-slate-50 to-blue-50/70 p-4 grid grid-cols-3 gap-2.5">
-                {/* Tile 1: PDF */}
-                <a
-                  href="/pdf-tools"
-                  className="aspect-square rounded-xl bg-gradient-to-br from-rose-500 to-red-600 text-white flex flex-col items-center justify-center gap-1 shadow-sm hover:scale-105 transition-transform"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="2">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                    <path d="M14 2v6h6" />
-                  </svg>
-                  <span className="text-[10px] font-bold tracking-wide">PDF</span>
-                </a>
-
-                {/* Tile 2: Image */}
-                <a
-                  href="/image-tools"
-                  className="aspect-square rounded-xl bg-gradient-to-br from-emerald-400 to-green-600 text-white flex flex-col items-center justify-center gap-1 shadow-sm hover:scale-105 transition-transform"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="2">
-                    <rect x="3" y="3" width="18" height="18" rx="3" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <path d="M21 15l-5-5L5 21" />
-                  </svg>
-                  <span className="text-[10px] font-bold tracking-wide">IMAGE</span>
-                </a>
-
-                {/* Tile 3: SEO */}
-                <a
-                  href="/seo-tools"
-                  className="aspect-square rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white flex flex-col items-center justify-center gap-1 shadow-sm hover:scale-105 transition-transform"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="2">
-                    <circle cx="11" cy="11" r="7" />
-                    <path d="M21 21l-4.35-4.35" strokeLinecap="round" />
-                  </svg>
-                  <span className="text-[10px] font-bold tracking-wide">SEO</span>
-                </a>
-
-                {/* Tile 4: Calc */}
-                <a
-                  href="/calculator-tools"
-                  className="aspect-square rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex flex-col items-center justify-center gap-1 shadow-sm hover:scale-105 transition-transform"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="2">
-                    <rect x="4" y="2" width="16" height="20" rx="2" />
-                    <path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2" strokeLinecap="round" />
-                  </svg>
-                  <span className="text-[10px] font-bold tracking-wide">CALC</span>
-                </a>
-
-                {/* Tile 5: Dev */}
-                <a
-                  href="/developer-tools"
-                  className="aspect-square rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex flex-col items-center justify-center gap-1 shadow-sm hover:scale-105 transition-transform"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                    <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 7l-2 10" />
-                  </svg>
-                  <span className="text-[10px] font-bold tracking-wide">CODE</span>
-                </a>
-
-                {/* Tile 6: More */}
-                <a
-                  href="/#categories"
-                  className="aspect-square rounded-xl bg-gradient-to-br from-lime-500 to-emerald-600 text-white flex flex-col items-center justify-center gap-1 shadow-sm hover:scale-105 transition-transform"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" className="w-7 h-7" stroke="currentColor" strokeWidth="2">
-                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
-                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
-                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
-                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
-                  </svg>
-                  <span className="text-[10px] font-bold tracking-wide">MORE</span>
-                </a>
-              </div>
-            </div>
-            {/* Laptop Base */}
-            <div className="h-3.5 bg-gradient-to-b from-slate-300 to-slate-400 rounded-b-xl mx-[-10px] shadow-md flex items-center justify-center">
-              <div className="w-14 h-1 rounded-full bg-slate-500/40" />
-            </div>
+          {/* Laptop Illustration */}
+          <div className="relative w-full max-w-[460px]">
+            <img
+              src="/images/hero-laptop.jpg"
+              alt="ToolsHub online tools platform preview"
+              className="w-full h-auto object-contain mix-blend-multiply select-none"
+            />
           </div>
         </div>
       </div>
