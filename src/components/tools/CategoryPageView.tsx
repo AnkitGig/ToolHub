@@ -250,14 +250,14 @@ export default function CategoryPageView({
 
   return (
     <div className="space-y-8">
-      {/* Full-bleed Hero Banner */}
-      <section className="relative w-screen left-1/2 -translate-x-1/2 -mt-6 sm:-mt-8 overflow-hidden border-b border-blue-100/80 bg-gradient-to-br from-[#e9f1ff] via-[#f4f7ff] to-[#e4edff] pt-4 pb-7 sm:pt-5 sm:pb-10">
+      {/* Seamless Hero Banner (no clipping or background edge) */}
+      <section className="relative w-screen left-1/2 -translate-x-1/2 -mt-6 sm:-mt-8 pt-4 pb-8 sm:pt-5 sm:pb-10">
         <div
-          className="pointer-events-none absolute -top-16 -left-16 w-64 h-64 rounded-full bg-blue-300/20 blur-3xl"
+          className="pointer-events-none absolute -top-16 left-1/4 w-80 h-80 rounded-full bg-blue-200/35 blur-3xl"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-20 right-10 w-72 h-72 rounded-full bg-indigo-300/20 blur-3xl"
+          className="pointer-events-none absolute top-10 right-1/4 w-72 h-72 rounded-full bg-indigo-200/25 blur-3xl"
           aria-hidden="true"
         />
 
