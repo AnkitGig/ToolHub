@@ -24,56 +24,74 @@ export async function generateMetadata({ params }: P) {
 
 function ImageCompressorHeroGraphic() {
   return (
-    <div className="relative flex items-center justify-center gap-1.5 sm:gap-4 select-none py-2 max-w-full" aria-hidden="true">
-      <div className="pointer-events-none absolute inset-0 rounded-full bg-blue-200/35 blur-2xl" />
+    <div className="relative flex items-center justify-center gap-2 sm:gap-3 select-none py-2 max-w-full" aria-hidden="true">
+      <div className="pointer-events-none absolute -inset-4 rounded-full bg-blue-200/40 blur-3xl" />
 
       {/* Before Card (2.8 MB) */}
-      <div className="relative -rotate-3 bg-white p-1.5 sm:p-2 rounded-xl sm:rounded-2xl border border-slate-200 shadow-md w-28 sm:w-44 shrink-0">
-        <span className="absolute -top-2 left-1.5 sm:-top-2.5 sm:left-2.5 px-2 py-0.5 rounded-md sm:rounded-lg bg-slate-800 text-white text-[10px] sm:text-xs font-extrabold shadow-xs">
+      <div className="relative -rotate-3 bg-white p-1.5 sm:p-2 rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-lg w-32 sm:w-52 shrink-0">
+        <span className="absolute -top-2.5 left-2 sm:-top-3 sm:left-3 px-2.5 py-0.5 rounded-lg bg-[#1e293b] text-white text-[10px] sm:text-xs font-extrabold shadow-sm">
           2.8 MB
         </span>
-        <svg viewBox="0 0 160 105" className="w-full h-16 sm:h-24 rounded-lg sm:rounded-xl overflow-hidden" fill="none">
-          <rect width="160" height="105" fill="#bae6fd" />
-          <path d="M0 70l38-34 28 24 34-36 60 46v35H0V70z" fill="#334155" />
-          <path d="M18 70l20-18 18 16 26-26 30 28H18z" fill="#64748b" />
-          <rect y="74" width="160" height="31" fill="#0284c7" opacity="0.55" />
-          <path d="M0 74c25-4 45 4 70 0s45-4 90 0v31H0V74z" fill="#0369a1" opacity="0.35" />
+        <svg viewBox="0 0 200 130" className="w-full h-20 sm:h-32 rounded-lg sm:rounded-xl overflow-hidden" fill="none">
+          <defs>
+            <linearGradient id="skyGrad1" x1="0" y1="0" x2="0" y2="90" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#7dd3fc" />
+              <stop offset="1" stopColor="#e0f2fe" />
+            </linearGradient>
+            <linearGradient id="lakeGrad1" x1="0" y1="85" x2="0" y2="130" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#0284c7" />
+              <stop offset="1" stopColor="#0369a1" />
+            </linearGradient>
+          </defs>
+          <rect width="200" height="130" fill="url(#skyGrad1)" />
+          <circle cx="155" cy="28" r="14" fill="#fef08a" opacity="0.85" />
+          <path d="M0 86l45-44 34 30 46-48 75 62v44H0V86z" fill="#475569" />
+          <path d="M45 42l14 14-12 6-14-8 12-12zM125 24l18 19-16 7-15-9 13-17z" fill="#f8fafc" opacity="0.85" />
+          <path d="M0 86l24-22 22 18 18-14 26 18H0z" fill="#15803d" />
+          <rect y="86" width="200" height="44" fill="url(#lakeGrad1)" opacity="0.8" />
+          <path d="M30 98h50M110 108h60M55 116h45" stroke="#bae6fd" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
         </svg>
       </div>
 
       {/* Center Arrow + 90% Smaller Ring */}
-      <div className="relative z-10 flex flex-col items-center -mx-2.5 sm:-mx-3 shrink-0">
-        <svg viewBox="0 0 60 28" fill="none" className="w-9 h-5 sm:w-12 sm:h-6 text-[#1d6ef2] mb-0.5 sm:mb-1">
+      <div className="relative z-10 flex flex-col items-center -mx-4 sm:-mx-5 shrink-0">
+        <svg viewBox="0 0 64 30" fill="none" className="w-10 h-5 sm:w-14 sm:h-7 text-[#1d6ef2] mb-1">
           <path
-            d="M4 20C18 4 38 4 52 16"
+            d="M4 22C20 4 42 4 56 17"
             stroke="currentColor"
-            strokeWidth="3.5"
+            strokeWidth="4"
             strokeLinecap="round"
           />
           <path
-            d="M45 17l8 0-1-8"
+            d="M48 18l9 0-1-9"
             stroke="currentColor"
-            strokeWidth="3.5"
+            strokeWidth="4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
         </svg>
-        <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white border-[3px] sm:border-4 border-emerald-500 shadow-lg flex flex-col items-center justify-center leading-none">
-          <span className="text-base sm:text-xl font-black text-slate-900">90%</span>
-          <span className="text-[9px] sm:text-[11px] font-bold text-emerald-700 mt-0.5">Smaller</span>
+        <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-white border-[3px] sm:border-[5px] border-emerald-500 shadow-xl flex flex-col items-center justify-center leading-none">
+          <span className="text-base sm:text-2xl font-black text-slate-900">90%</span>
+          <span className="text-[9px] sm:text-xs font-bold text-emerald-700 mt-0.5">Smaller</span>
         </div>
       </div>
 
       {/* After Card (250 KB) */}
-      <div className="relative rotate-3 bg-white p-1.5 sm:p-2 rounded-xl sm:rounded-2xl border border-slate-200 shadow-md w-24 sm:w-40 shrink-0">
-        <span className="absolute -top-2 right-1.5 sm:-top-2.5 sm:right-2.5 px-2 py-0.5 rounded-md sm:rounded-lg bg-emerald-600 text-white text-[10px] sm:text-xs font-extrabold shadow-xs">
+      <div className="relative rotate-3 bg-white p-1.5 sm:p-2 rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-lg w-28 sm:w-44 shrink-0">
+        <span className="absolute -top-2.5 right-2 sm:-top-3 sm:right-3 px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white text-[10px] sm:text-xs font-extrabold shadow-sm">
           250 KB
         </span>
-        <svg viewBox="0 0 160 105" className="w-full h-14 sm:h-20 rounded-lg sm:rounded-xl overflow-hidden" fill="none">
-          <rect width="160" height="105" fill="#bae6fd" />
-          <path d="M0 70l38-34 28 24 34-36 60 46v35H0V70z" fill="#334155" />
-          <path d="M18 70l20-18 18 16 26-26 30 28H18z" fill="#64748b" />
-          <rect y="74" width="160" height="31" fill="#0284c7" opacity="0.55" />
+        {/* Spark lines */}
+        <svg viewBox="0 0 28 28" fill="none" className="hidden sm:block absolute -top-5 -right-7 w-7 h-7 text-[#1d6ef2]">
+          <path d="M4 12l8-8M8 18l12-3M10 24l9 2" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+        <svg viewBox="0 0 200 130" className="w-full h-16 sm:h-26 rounded-lg sm:rounded-xl overflow-hidden" fill="none">
+          <rect width="200" height="130" fill="url(#skyGrad1)" />
+          <circle cx="155" cy="28" r="14" fill="#fef08a" opacity="0.85" />
+          <path d="M0 86l45-44 34 30 46-48 75 62v44H0V86z" fill="#475569" />
+          <path d="M45 42l14 14-12 6-14-8 12-12zM125 24l18 19-16 7-15-9 13-17z" fill="#f8fafc" opacity="0.85" />
+          <path d="M0 86l24-22 22 18 18-14 26 18H0z" fill="#15803d" />
+          <rect y="86" width="200" height="44" fill="url(#lakeGrad1)" opacity="0.8" />
         </svg>
       </div>
     </div>
@@ -165,10 +183,10 @@ export default async function Page({ params }: P) {
     <div className="space-y-6">
       <Crumbs items={[[categories[t.category][0], `/${t.category}`], [t.name, route(t)]]} />
 
-      {/* Tool Hero Section */}
-      <section className="relative overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-br from-[#f4f8ff] via-white to-[#eef4ff] px-5 py-6 sm:px-8 sm:py-8 shadow-xs">
+      {/* Tool Hero Section (borderless, blending directly into page background) */}
+      <section className="relative py-2 sm:py-4">
         <div className="grid lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-7 min-w-0 space-y-3.5">
+          <div className="lg:col-span-6 min-w-0 space-y-3.5">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100/80 text-emerald-900 text-xs font-bold">
               <span aria-hidden="true">⚡</span>
               <span>
@@ -209,7 +227,7 @@ export default async function Page({ params }: P) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 min-w-0 flex justify-center">
+          <div className="lg:col-span-6 min-w-0 flex justify-center lg:justify-end">
             {isCompressor ? (
               <ImageCompressorHeroGraphic />
             ) : (

@@ -9,6 +9,7 @@ type Props = {
   category: Category;
   title: string;
   description: string;
+  breadcrumbs?: React.ReactNode;
 };
 
 const ICON_ACCENTS = [
@@ -76,44 +77,95 @@ function ToolCardIcon({ tool, index }: { tool: Tool; index: number }) {
   );
 }
 
-function PdfHeroBadgeIllustration() {
+function CategoryHeroIllustration({ category }: { category: Category }) {
+  if (category === "pdf-tools") {
+    return (
+      <div className="relative w-32 h-36 flex items-center justify-center shrink-0 select-none" aria-hidden="true">
+        <div className="absolute inset-2 rounded-full bg-blue-300/35 blur-md" />
+        <svg viewBox="0 0 120 130" fill="none" className="relative w-32 h-36 drop-shadow-md">
+          <path d="M88 18l8-7M95 28l11-2M92 39l9 5" stroke="#1d6ef2" strokeWidth="3.5" strokeLinecap="round" />
+          <g transform="rotate(-8 56 68)">
+            <path
+              d="M22 20c0-5 4-9 9-9h35l20 20v68c0 5-4 9-9 9H31c-5 0-9-4-9-9V20z"
+              fill="url(#pdfCardGrad)"
+            />
+            <path d="M66 11v14c0 3.3 2.7 6 6 6h14L66 11z" fill="#fca5a5" />
+            <path
+              d="M54 36c-2 8-8 22-14 27-3 2.5-1 6 3 5 7-2 21-6 27-4 3.5 1.2 4-3 1-5-6-4-13-14-17-23z"
+              stroke="#fff"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <text
+              x="54"
+              y="92"
+              textAnchor="middle"
+              fill="#fff"
+              fontSize="20"
+              fontWeight="800"
+              fontFamily="system-ui, sans-serif"
+            >
+              PDF
+            </text>
+          </g>
+          <defs>
+            <linearGradient id="pdfCardGrad" x1="22" y1="11" x2="86" y2="108" gradientUnits="userSpaceOnUse">
+              <stop stopColor="#f43f5e" />
+              <stop offset="1" stopColor="#dc2626" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    );
+  }
+
+  const isImage = category === "image-tools";
+  const gradStart = isImage ? "#10b981" : "#3b82f6";
+  const gradEnd = isImage ? "#059669" : "#1d4ed8";
+  const foldColor = isImage ? "#6ee7b7" : "#93c5fd";
+  const badgeText = isImage ? "IMG" : category.split("-")[0].slice(0, 4).toUpperCase();
+
   return (
     <div className="relative w-32 h-36 flex items-center justify-center shrink-0 select-none" aria-hidden="true">
       <div className="absolute inset-2 rounded-full bg-blue-300/35 blur-md" />
-      {/* Speed / Spark Lines */}
       <svg viewBox="0 0 120 130" fill="none" className="relative w-32 h-36 drop-shadow-md">
         <path d="M88 18l8-7M95 28l11-2M92 39l9 5" stroke="#1d6ef2" strokeWidth="3.5" strokeLinecap="round" />
-        {/* Tilted Red PDF Card */}
         <g transform="rotate(-8 56 68)">
           <path
             d="M22 20c0-5 4-9 9-9h35l20 20v68c0 5-4 9-9 9H31c-5 0-9-4-9-9V20z"
-            fill="url(#pdfCardGrad)"
+            fill="url(#catCardGrad)"
           />
-          <path d="M66 11v14c0 3.3 2.7 6 6 6h14L66 11z" fill="#fca5a5" />
-          {/* Ribbon Loop */}
-          <path
-            d="M54 36c-2 8-8 22-14 27-3 2.5-1 6 3 5 7-2 21-6 27-4 3.5 1.2 4-3 1-5-6-4-13-14-17-23z"
-            stroke="#fff"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          <path d="M66 11v14c0 3.3 2.7 6 6 6h14L66 11z" fill={foldColor} />
+          {isImage ? (
+            <>
+              <circle cx="43" cy="48" r="5" fill="#fff" />
+              <path d="M33 68l13-13 9 9 9-11 12 15H33z" fill="#fff" opacity="0.92" />
+            </>
+          ) : (
+            <path
+              d="M42 46l12-10 12 10v18H42V46z"
+              stroke="#fff"
+              strokeWidth="3"
+              strokeLinejoin="round"
+            />
+          )}
           <text
             x="54"
-            y="92"
+            y="94"
             textAnchor="middle"
             fill="#fff"
-            fontSize="20"
+            fontSize="19"
             fontWeight="800"
             fontFamily="system-ui, sans-serif"
           >
-            PDF
+            {badgeText}
           </text>
         </g>
         <defs>
-          <linearGradient id="pdfCardGrad" x1="22" y1="11" x2="86" y2="108" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#f43f5e" />
-            <stop offset="1" stopColor="#dc2626" />
+          <linearGradient id="catCardGrad" x1="22" y1="11" x2="86" y2="108" gradientUnits="userSpaceOnUse">
+            <stop stopColor={gradStart} />
+            <stop offset="1" stopColor={gradEnd} />
           </linearGradient>
         </defs>
       </svg>
@@ -165,7 +217,12 @@ function LaptopHeroIllustration({ shortLabel }: { shortLabel: string }) {
   );
 }
 
-export default function CategoryPageView({ category, title, description }: Props) {
+export default function CategoryPageView({
+  category,
+  title,
+  description,
+  breadcrumbs,
+}: Props) {
   const [query, setQuery] = useState("");
 
   const categoryTools = useMemo(
@@ -193,8 +250,8 @@ export default function CategoryPageView({ category, title, description }: Props
 
   return (
     <div className="space-y-8">
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-blue-200/70 bg-gradient-to-br from-[#e9f1ff] via-[#f4f7ff] to-[#e4edff] px-5 py-7 sm:px-8 sm:py-9 shadow-xs">
+      {/* Full-bleed Hero Banner */}
+      <section className="relative w-screen left-1/2 -translate-x-1/2 -mt-6 sm:-mt-8 overflow-hidden border-b border-blue-100/80 bg-gradient-to-br from-[#e9f1ff] via-[#f4f7ff] to-[#e4edff] pt-4 pb-7 sm:pt-5 sm:pb-10">
         <div
           className="pointer-events-none absolute -top-16 -left-16 w-64 h-64 rounded-full bg-blue-300/20 blur-3xl"
           aria-hidden="true"
@@ -204,10 +261,16 @@ export default function CategoryPageView({ category, title, description }: Props
           aria-hidden="true"
         />
 
-        <div className="relative flex flex-col lg:flex-row items-center gap-6 lg:gap-8">
+        {breadcrumbs && (
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 mb-2">
+            {breadcrumbs}
+          </div>
+        )}
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row items-center gap-6 lg:gap-8">
           {/* Left Icon Illustration */}
           <div className="hidden md:block">
-            <PdfHeroBadgeIllustration />
+            <CategoryHeroIllustration category={category} />
           </div>
 
           {/* Center Copy & Search */}

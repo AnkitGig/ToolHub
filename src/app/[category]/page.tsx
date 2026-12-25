@@ -23,9 +23,12 @@ export default async function Page({ params }: P) {
 
   return (
     <div className="space-y-8">
-      <Crumbs items={[[n, `/${c}`]]} />
-
-      <CategoryPageView category={c} title={n} description={d} />
+      <CategoryPageView
+        category={c}
+        title={n}
+        description={d}
+        breadcrumbs={<Crumbs items={[[n, `/${c}`]]} />}
+      />
 
       <div id="faq">
         <Faq
